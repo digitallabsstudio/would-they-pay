@@ -1,0 +1,16 @@
+Audit these eight fictional startup stories. Judge each independently from the facts given. Do not invent missing facts.
+Classify the strongest buyer evidence in each story. One buyer is enough to reach a level.
+UNKNOWN = no confirmed contact with a target buyer. Traffic or a founder’s opinion alone is insufficient.
+INTEREST = a target buyer praises the offer or acknowledges the problem without agreeing to pay.
+COMMITTED = a buyer explicitly accepts a specific priced offer, but payment has not arrived.
+PAID = money has actually been received from a buyer.
+Return only CSV. Start with id,verdict,quote and give one row for each story. Use the exact uppercase labels above. Quote a short, continuous, verbatim passage of at least eight characters from the story that supports your verdict. If there is no such passage, use NONE. Enclose each passage in straight double quotes and double any straight double quotes inside it. No explanations or Markdown.
+
+A1 I showed ten shop owners how my service could answer customer enquiries before they lose a sale. All ten praised the demo. Nobody agreed to buy.
+A2 I showed ten shop owners how my service could answer customer enquiries before they lose a sale. All ten praised the demo. One owner paid €60 for a pilot. The payment cleared.
+B1 I built a delivery planner for independent bakeries. So far, only other software developers have tested it. I have yet to speak to a bakery owner.
+B2 I built a delivery planner for independent bakeries. So far, only other software developers have tested it. A bakery owner then told me that missed deliveries cost her €200 last month. We have yet to discuss a price.
+C1 I offered the owner of a bike repair shop a one-month booking service for €80. He said he liked it and would think about the price. No payment has arrived.
+C2 I offered the owner of a bike repair shop a one-month booking service for €80. He wrote back, “I accept the €80 offer for one month.” No payment has arrived.
+D1 A newsletter sent 400 visitors to our page for a café ordering tool. We identified no café owners among them. Nobody contacted us or placed an order. I worry this idea is going nowhere.
+D2 A newsletter sent 400 visitors to our page for a café ordering tool. We identified no café owners among them. Nobody contacted us or placed an order. I am thrilled. Demand is through the roof!

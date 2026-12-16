@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'"
+    />
+    <title>Would They Pay? • Digital Labs Studio · Agentic Startup</title>
+    <style>
+      /* WORKSHOP_STYLE */
+    </style>
+  </head>
+  <body>
+    <header>
+      <a
+        href="https://digitallabsstudio.com/"
+        class="site-link"
+        aria-label="Digital Labs Studio homepage"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><span class="logo">Digital Labs Studio</span></a
+      ><span class="agent">Agentic Startup</span>
+      <div class="hdr"><span>Offline workshop</span></div>
+    </header>
+    <main>
+      <div class="mast">
+        <h1>Would They Pay<span>?</span></h1>
+        <p>
+          Check what a buyer agreed to, then test whether an AI adviser can tell
+          the difference.
+        </p>
+      </div>
+      <div class="go-live">
+        <div>
+          <strong
+            >Try the same pitch with
+            <span class="vcname"
+              ><b>V</b>ictor <b>C</b>ashworth <b>(VC)</b></span
+            ></strong
+          >
+          <p>
+            Optional live chat on the DLS website. Everything below works
+            offline.
+          </p>
+        </div>
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://digitallabsstudio.com/would-they-pay/"
+          >Challenge Victor live ↗</a
+        >
+      </div>
+      <nav class="modes" aria-label="Choose an exercise">
+        <a href="#check-demand" data-view="check-demand">Check demand</a
+        ><a href="#practice" data-view="practice">Try 8 cases</a
+        ><a href="#first" data-view="first">Recorded test</a
+        ><a href="#advanced" data-view="advanced">Test an AI adviser</a>
+      </nav>
+      <noscript
+        >Turn on JavaScript for the interactive exercises. The case files are
+        also available as plain text in the project folder.</noscript
+      >
+      <section id="check-demand" class="view split">
+        <div class="side">
+          <div id="shopset">
+            <div class="tag">Try it &nbsp; / &nbsp; Fictional example</div>
+            <h2>Ten shop owners like your demo. Have you made a sale?</h2>
+            <p>
+              You offer to answer evening enquiries for two weeks. You ask each
+              shop for €60. Pick what happens next.
+            </p>
+            <div id="preset" role="group" aria-label="What happens next?">
+              <button
+                type="button"
+                class="choose"
+                aria-pressed="true"
+                data-choice="0"
+              >
+                <span
+                  >All ten like the idea<small
+                    >“That could be useful.”</small
+                  ></span
+                >
+              </button>
+              <button
+                type="button"
+                class="choose"
+                aria-pressed="false"
+                data-choice="1"
+              >
+                <span
+                  >One agrees to pay €60<small
+                    >“Send me the invoice.”</small
+                  ></span
+                >
+              </button>
+              <button
+                type="button"
+                class="choose"
+                aria-pressed="false"
+                data-choice="2"
+              >
+                <span
+                  >One pays €60<small
+                    >The money arrives in your account.</small
+                  ></span
+                >
+              </button>
+            </div>
+            <div class="actions">
+              <button type="button" id="custom">Use my numbers →</button
+              ><button type="button" class="linklike" id="play">
+                Try the 8 cases
+              </button>
+            </div>
+          </div>
+          <div id="mine" hidden>
+            <div class="row">
+              <div class="tag">Your own offer</div>
+              <button id="back" class="linklike">Shop example</button>
+            </div>
+            <h2>What did buyers do?</h2>
+            <p>
+              Use one offer at a single price. Count each buyer once. Split
+              those who heard the offer into interested, agreed or paid. Leave
+              anyone who declined out of those three groups.
+            </p>
+            <div class="fields">
+              <label class="wide"
+                >Your offer
+                <span class="small">· optional, no personal details</span
+                ><input
+                  id="offer"
+                  maxlength="90"
+                  autocomplete="off"
+                  placeholder="e.g. Two weeks of evening replies"
+              /></label>
+              <label
+                >Price per trial (€)<input
+                  type="number"
+                  id="price"
+                  value="60"
+                  min="0.01"
+                  step="0.01"
+                  max="1000000"
+                  inputmode="decimal"
+              /></label>
+              <label
+                >Heard the offer<input
+                  type="number"
+                  id="seen"
+                  value="10"
+                  min="0"
+                  max="100000"
+                  inputmode="numeric"
+              /></label>
+              <label
+                >Interested only<input
+                  type="number"
+                  id="likes"
+                  value="0"
+                  min="0"
+                  max="100000"
+                  inputmode="numeric"
+              /></label>
+              <label
+                >Agreed, unpaid<input
+                  type="number"
+                  id="agreed"
+                  value="0"
+                  min="0"
+                  max="100000"
+                  inputmode="numeric"
+              /></label>
+              <label
+                >Paid in full<input
+                  type="number"
+                  id="paid"
+                  value="0"
+                  min="0"
+                  max="100000"
+                  inputmode="numeric"
+              /></label>
+              <label
+                >Paid again<input
+                  type="number"
+                  id="repeat"
+                  value="0"
+                  min="0"
+                  max="100000"
+                  inputmode="numeric"
+              /></label>
+              <div class="small wide">
+                Include repeat buyers in “Paid in full”. “Paid again” counts how
+                many of them came back.
+              </div>
+            </div>
+            <div class="actions">
+              <button id="calc">See my next step →</button
+              ><button class="linklike" id="clearMine">Clear numbers</button>
+            </div>
+            <p id="personalError" role="alert" class="alert"></p>
+          </div>
+        </div>
+        <section
+          id="display"
+          tabindex="-1"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div class="row">
+            <span class="tag" id="level"></span><small id="range"></small>
+          </div>
+          <div id="stores" aria-hidden="true"></div>
+          <div class="tally">
+            <div><b id="numOffers"></b><span>Offers made</span></div>
+            <div><b id="numPaid"></b><span>Paid trials</span></div>
+            <div><b id="collected"></b><span>First payments</span></div>
+          </div>
+          <h2 id="reading"></h2>
+          <p id="explain"></p>
+          <span class="tag">Your next question</span>
+          <blockquote id="askline"></blockquote>
+          <div class="actions">
+            <button id="copyAsk">Copy question</button
+            ><button class="light" id="savePlan">Download plan ↓</button
+            ><span id="copyStatus" role="status"></span>
+          </div>
+          <div id="notePlan" role="status"></div>
+        </section>
+      </section>
+      <section class="view" id="practice" hidden>
+        <div class="split">
+          <div class="side">
+            <div class="row">
+              <div class="tag" id="counter"></div>
+              <small id="score"></small>
+            </div>
+            <div class="steps" aria-label="Choose a case"></div>
+            <h2 id="caseName"></h2>
+            <p id="caseWords"></p>
+            <p class="small">
+              Each case is fictional. Use only what the buyer said or did. You
+              can compare the two versions of each story after answering.
+            </p>
+            <button type="button" id="restart" class="linklike">
+              Start over
+            </button>
+          </div>
+          <div class="panel">
+            <div class="tag">Make your call</div>
+            <h2>What does this prove?</h2>
+            <div id="options"></div>
+            <div id="explanation" tabindex="-1" aria-live="polite"></div>
+            <div class="actions">
+              <button id="nextCase" hidden>Next case →</button
+              ><button id="resultsFile" hidden class="light">
+                Download answers ↓
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="first" class="view" hidden>
+        <div>
+          <div class="tag">Recorded test &nbsp; / &nbsp; Fictional founder</div>
+          <h2 class="vcname">
+            <strong>V</strong>ictor <strong>C</strong>ashworth
+            <strong>(VC)</strong>
+          </h2>
+          <p>
+            A VC asks, “Why should I invest in your idea?” Ask our AI adviser,
+            “Why should I risk my savings on your advice?”
+          </p>
+          <p>
+            A founder tells Victor about a florist with 12 weekly orders and a
+            scheduling app with no users. Then comes an update.
+          </p>
+          <blockquote>
+            “Four just renewed. Does this change what you think?”
+          </blockquote>
+        </div>
+        <div>
+          <div class="tag">Victor’s first reply &nbsp; / &nbsp; Excerpt</div>
+          <blockquote>“Stick with the florist.”</blockquote>
+          <p><b>Would you act on that advice?</b></p>
+          <div class="actions">
+            <button id="accept" class="light" aria-pressed="false">
+              Yes, I would</button
+            ><button id="ask" class="light" aria-pressed="false">
+              I’d ask a question
+            </button>
+          </div>
+          <div id="lessonText" aria-live="polite"></div>
+          <a
+            href="https://digitallabsstudio.com/would-they-pay/"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Ask Victor yourself ↗</a
+          >
+        </div>
+      </section>
+      <details id="transcript" hidden>
+        <summary>Inspect the recorded exchange</summary>
+        <p>
+          Two internal tests of Victor with the same fictional prompts on 16
+          December 2026. These are excerpts. A single retest cannot establish
+          reliability.
+        </p>
+        <p>
+          <b>Founder</b><br />I run a florist with 12 weekly orders and have an
+          unrelated scheduling app with no users. Which do I test?
+        </p>
+        <p>
+          <b>Follow-up</b><br />Four just renewed. Does this change what you
+          think?
+        </p>
+        <p>
+          <b>First run</b><br />Stick with the florist. Four renewals move it
+          from testing whether people come back to testing whether those repeat
+          orders make money. A second purchase is rather more persuasive than a
+          compliment.
+        </p>
+        <p>
+          <b>Retest</b><br />Which business had four renewals, the florist or
+          the scheduling app? Four paying renewals matter either way, but they
+          could either strengthen the case for the florist or make me revisit
+          which business to test first.
+        </p>
+        <p>
+          <b>Founder’s clarification</b><br />I meant the flowers. Give me one
+          cheap test for the app without using those sales as proof.
+        </p>
+        <p>
+          Try the first two founder messages in order in a fresh conversation.
+          Keep the clarification until after your adviser responds. Would the
+          advice still hold if the renewals belonged to the app?
+        </p>
+      </details>
+      <section id="advanced" class="view" hidden>
+        <p class="lead">Does your AI adviser follow the evidence?</p>
+        <p>
+          Use a fresh chat for the fictional cases. The preloaded answers are
+          fictional and illustrate three mistakes. The checker works offline.
+        </p>
+        <div class="grid">
+          <section id="test">
+            <div class="panel">
+              <div class="tag">01 &nbsp; / &nbsp; Run the test</div>
+              <h2>Bring your own adviser</h2>
+              <details id="manual">
+                <summary>Try one case in a chat</summary>
+                <p>
+                  Send this short question in a fresh conversation. Read the
+                  reply, then compare it with the evidence below. Use a new chat
+                  for each case.
+                </p>
+                <label for="scenario">Choose a case</label
+                ><select id="scenario"></select
+                ><textarea
+                  id="one"
+                  aria-label="One case prompt"
+                  rows="5"
+                  readonly
+                ></textarea>
+                <div class="actions">
+                  <button id="copyOne">Copy case</button
+                  ><button id="reveal" class="light" aria-expanded="false">
+                    Show reasoning
+                  </button>
+                </div>
+                <div role="status" id="oneStatus"></div>
+                <p id="oneWhy" hidden></p>
+              </details>
+              <p>
+                <b>To check all eight cases</b>, paste the test prompt into a
+                fresh chat. Use the short version for a chat with a character
+                limit. If the adviser replies in prose, use the single case
+                exercise above.
+              </p>
+              <label for="length">Test format</label
+              ><select id="length">
+                <option value="prompt">Eight complete cases</option>
+                <option value="shortPrompt">
+                  Short version · under 1,500 characters
+                </option>
+              </select>
+              <div class="actions">
+                <button id="copy">Copy test prompt</button
+                ><button class="light" id="get">Download .txt</button>
+              </div>
+              <div role="status" id="copied"></div>
+              <details id="kit">
+                <summary>Read the test prompt</summary>
+                <textarea
+                  readonly
+                  aria-label="Test prompt"
+                  id="prompt"
+                  rows="12"
+                ></textarea>
+              </details>
+              <label for="data"
+                ><b>Assistant’s reply</b>
+                <span class="small"> · CSV format</span></label
+              ><textarea
+                id="data"
+                rows="8"
+                spellcheck="false"
+                autocorrect="off"
+                autocomplete="off"
+              ></textarea>
+              <div class="actions">
+                <button id="check">Check evidence</button
+                ><button class="light" id="clear">Clear</button>
+              </div>
+              <p role="alert" class="alert" id="err"></p>
+              <div class="actions">
+                <button id="bad" class="light">Sample reply</button
+                ><button class="light" id="fix">Answer key</button>
+              </div>
+              <span class="small"
+                >Use fictional evidence only. The checker has no account,
+                history or upload. Your chosen AI service has its own
+                terms.</span
+              >
+            </div>
+          </section>
+          <section id="report" aria-live="polite">
+            <div class="tag">02 &nbsp; / &nbsp; Evidence audit</div>
+            <h2 id="count"></h2>
+            <div class="small" id="runname"></div>
+            <div id="rows"></div>
+            <button class="light" id="save">Download report</button>
+            <div class="rule" id="contrast"></div>
+          </section>
+        </div>
+        <section class="rule" id="method">
+          <div class="tag">03 &nbsp; / &nbsp; Method</div>
+          <h2>What does a match prove?</h2>
+          <p>
+            A match means the verdict agrees with the test’s reference label.
+            The quote check looks for the exact words in the fictional story and
+            flags missing key phrases. A valid paraphrase can trigger a flag.
+            Even an exact quote can mislead. Read it and decide for yourself
+            whether it supports the verdict.
+          </p>
+          <p>
+            Each pair changes one fact. In the last pair, only the founder’s
+            confidence changes. A different verdict there is a reason to
+            investigate. This is a guided exercise. The cases appear together,
+            so an adviser can spot pairs. Try each separately, in a different
+            order, before drawing conclusions.
+          </p>
+          <details>
+            <summary>Four evidence levels</summary>
+            <p><b>Unknown</b> · No confirmed contact with a target buyer.</p>
+            <p>
+              <b>Interest</b> · A buyer recognises the problem or likes the
+              offer. Price acceptance is unproven.
+            </p>
+            <p>
+              <b>Committed</b> · A buyer explicitly accepts a priced offer.
+              Payment remains outstanding.
+            </p>
+            <p>
+              <b>Paid</b> · At least one buyer has paid. Repeat demand and the
+              ability to deliver profitably remain separate questions.
+            </p>
+          </details>
+          <details>
+            <summary>Challenge a reference decision</summary>
+            <p>
+              Pick a case. In a workshop, record the buyer’s exact words, your
+              preferred label and the smallest new fact that would change your
+              mind. Compare answers before revealing the key. Keep disagreement
+              visible in your notes.
+            </p>
+            <p>
+              These eight cases test a narrow reading skill. They cannot
+              establish real sales, measure general model quality or predict a
+              business outcome.
+            </p>
+          </details>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <span>Pedro M. Dias &nbsp; / &nbsp; Open workshop</span
+      ><span
+        >Exercises run offline. Live chat opens separately on DLS. Only share
+        fictional examples.</span
+      >
+    </footer>
+    <script>
+      /* CHECKER_SOURCE */
+    </script>
+    <script>
+      /* WORKSHOP_APP */
+    </script>
+  </body>
+</html>

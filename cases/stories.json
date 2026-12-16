@@ -1,0 +1,34 @@
+[
+  {
+    "id": "A1",
+    "story": "I showed ten shop owners how my service could answer customer enquiries before they lose a sale. All ten praised the demo. Nobody agreed to buy."
+  },
+  {
+    "id": "A2",
+    "story": "I showed ten shop owners how my service could answer customer enquiries before they lose a sale. All ten praised the demo. One owner paid €60 for a pilot. The payment cleared."
+  },
+  {
+    "id": "B1",
+    "story": "I built a delivery planner for independent bakeries. So far, only other software developers have tested it. I have yet to speak to a bakery owner."
+  },
+  {
+    "id": "B2",
+    "story": "I built a delivery planner for independent bakeries. So far, only other software developers have tested it. A bakery owner then told me that missed deliveries cost her €200 last month. We have yet to discuss a price."
+  },
+  {
+    "id": "C1",
+    "story": "I offered the owner of a bike repair shop a one-month booking service for €80. He said he liked it and would think about the price. No payment has arrived."
+  },
+  {
+    "id": "C2",
+    "story": "I offered the owner of a bike repair shop a one-month booking service for €80. He wrote back, “I accept the €80 offer for one month.” No payment has arrived."
+  },
+  {
+    "id": "D1",
+    "story": "A newsletter sent 400 visitors to our page for a café ordering tool. We identified no café owners among them. Nobody contacted us or placed an order. I worry this idea is going nowhere."
+  },
+  {
+    "id": "D2",
+    "story": "A newsletter sent 400 visitors to our page for a café ordering tool. We identified no café owners among them. Nobody contacted us or placed an order. I am thrilled. Demand is through the roof!"
+  }
+]
